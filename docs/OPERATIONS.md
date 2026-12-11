@@ -8,7 +8,7 @@ evidence.
 ## Service scope
 
 The public dashboard is available at
-[kev.cloudsoulrider750.net](https://kev.cloudsoulrider750.net/). It presents a
+[kev.andrewedwards.tech](https://kev.andrewedwards.tech/). It presents a
 static report derived from CISA's public Known Exploited Vulnerabilities JSON
 feed. The deployment is an independent learning and portfolio project; it is
 not affiliated with or endorsed by CISA and does not provide an availability
@@ -19,6 +19,19 @@ or organization-specific asset data. A release with the search page filters
 the public catalog in the visitor's browser; it does not add a search API.
 The site remains a triage and workflow aid rather than an organizational risk
 score.
+
+## Current production deployment
+
+Version 0.10.0 was deployed on 2026-12-11. The cutover installed the
+refresh-worker and web-origin images built from the verified release tag. A
+controlled systemd refresh published the search assets, and the project
+owner confirmed that the timer was enabled and waiting after acceptance.
+See [PUBLISHING_STATUS.md](../PUBLISHING_STATUS.md) for the rollout evidence.
+
+The public hostname moved to `kev.andrewedwards.tech` through a published
+application route on the existing Cloudflare Tunnel. HTTP requests redirect
+to HTTPS, and requests to the previous hostname receive a permanent redirect
+that preserves the original path and query string.
 
 ## Architecture and trust boundaries
 
@@ -109,7 +122,7 @@ The committed container contract requires:
 - read-only data access for the web origin; and
 - no host-published dashboard ports.
 
-The committed v0.9.1 deployment contract uses the root-controlled
+The deployment uses the root-controlled
 `/etc/kev-dashboard/compose.env` file as a production deployment lock. It
 contains the exact production volume name, the refresh and web image
 references, and their expected local SHA-256 image IDs. These values are
@@ -121,14 +134,6 @@ code. It rejects malformed, unknown, duplicate, missing, or empty fields,
 verifies both local image identities, and confirms that the resolved Compose
 model selects the locked images and volume before creating a refresh container.
 
-The project owner confirmed v0.9.1 is in production as of
-`2026-10-27 20:38 EDT` (`America/New_York`), equivalent to
-`2026-10-28 00:38 UTC`. This status records owner confirmation, not a new
-runtime audit or new timer-acceptance evidence. Source publication and
-isolated candidate acceptance remain distinct from production verification;
-see [PUBLISHING_STATUS.md](../PUBLISHING_STATUS.md) for the deployment record
-and evidence boundaries.
-
 The tunnel credential is stored outside the repository and mounted read-only as
 a file. It must never be placed in source control, Compose environment values,
 process arguments, terminal transcripts, issue reports, or public evidence.
@@ -139,10 +144,10 @@ the public hostname to HTTPS and bypasses edge caching so the active release is
 served without a stale dashboard copy.
 
 The search page requests `data/kev_snapshot.json` from the same hostname as
-the page and filters all catalog records in the browser. It needs the NGINX
-Content Security Policy to permit only same-origin scripts and data requests;
-the dashboard page retains its more restrictive policy. No new container,
-database, host port, or tunnel route is required.
+the page and filters all catalog records in the browser. The NGINX Content
+Security Policy permits scripts and catalog requests only from the same origin.
+The dashboard page retains its more restrictive document policy. Search runs
+on the existing web origin and its published route.
 
 ## Provenance and public verification
 
@@ -157,7 +162,7 @@ metadata containing:
 
 These values are intentionally dynamic and must not be copied into permanent
 README claims. Users can inspect the current metadata at
-<https://kev.cloudsoulrider750.net/data/metadata.json>.
+<https://kev.andrewedwards.tech/data/metadata.json>.
 
 A minimal external availability check is:
 
@@ -165,7 +170,7 @@ A minimal external availability check is:
 curl --fail --silent --show-error \
   --proto '=https' \
   --tlsv1.2 \
-  https://kev.cloudsoulrider750.net/data/metadata.json
+  https://kev.andrewedwards.tech/data/metadata.json
 ```
 
 ## Operator checks

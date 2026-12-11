@@ -359,7 +359,7 @@ def check_repository_hygiene(
         "docs/methodology.md",
         "docs/operations.md",
         "changelog.md",
-        "https://kev.cloudsoulrider750.net/",
+        "https://kev.andrewedwards.tech/",
     )
 
     for term in required_readme_terms:

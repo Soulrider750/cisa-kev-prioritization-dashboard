@@ -13,11 +13,13 @@ Current public release: v0.10.0
 
 Deployment status: LIVE
 
-Production version: v0.9.1 (owner-confirmed)
+Production version: v0.10.0 (owner-confirmed)
 
 v0.9.0 production promotion: BLOCKED; superseded by corrective source release v0.9.1
 
 v0.9.1 production promotion: COMPLETED (owner-confirmed as of 2026-10-28 00:38 UTC)
+
+v0.10.0 production promotion: COMPLETED (owner-confirmed on 2026-12-11)
 
 Repository published: 2026-09-04
 
@@ -35,7 +37,7 @@ v0.10.0 release verified: 2026-11-13
 
 Initial live deployment verified: 2026-09-09
 
-Last reviewed: 2026-11-13
+Last reviewed: 2026-12-11
 
 ## v0.10.0 source release
 
@@ -64,9 +66,8 @@ passed. The annotated `v0.10.0` tag points to that merge commit. The stable
 was published at 2026-11-13 19:22:34 UTC. Both downloadable source archives
 were retrieved and compared file-for-file with the tagged source (60 files).
 
-Source publication is complete. The latest owner-confirmed production version
-is v0.9.1. The production image identities, backup freshness, timer result,
-and rollback readiness require a host check before image replacement.
+Source publication preceded the [production rollout](#v0100-production-status)
+on 2026-12-11.
 
 The repository was first published on 2026-09-04 after the initial release
 passed local verification and GitHub CI across Python 3.11 through 3.14.
@@ -149,7 +150,7 @@ subsequent production milestone is recorded separately below.
 
 ## v0.9.1 production status
 
-The project owner confirmed that v0.9.1 is in production as of
+The project owner confirmed that v0.9.1 was in production as of
 `2026-10-27 20:38 EDT` (`America/New_York`), equivalent to
 `2026-10-28 00:38 UTC`. This replaces the earlier pending-production status;
 the source release date remains 2026-09-11.
@@ -159,6 +160,27 @@ add verification of deployed image identities, timer execution, service health,
 backup freshness, or rollback acceptance. Earlier isolated candidate and
 source-release checks retain their original scope and provenance. Future
 production changes still require separate approval and verification.
+
+## v0.10.0 production status
+
+The project owner confirmed the v0.10.0 deployment on 2026-12-11. Both
+production images were built from the verified release commit
+`1110757ed629fa77250bd30d983e1767f16f8148` and checked in an isolated preview.
+The encrypted pre-upgrade backup passed checksum verification after a
+read-only remount. The previous images and deployment lock were retained for
+rollback.
+
+A controlled production refresh reported `refresh_succeeded`. Private
+origin and public checks verified the search page, script, catalog and CSV,
+including a snapshot checksum match against the published metadata. Browser
+checks verified filtering, pagination and catalog details. The refresh timer
+was enabled and waiting at closeout.
+
+The dashboard then moved to
+[kev.andrewedwards.tech](https://kev.andrewedwards.tech/) on the existing
+Cloudflare Tunnel. External tests verified HTTPS on the new hostname and
+permanent redirects that preserved the paths and query strings of the
+previous URLs.
 
 ## v0.9.0 completed release gates.
 

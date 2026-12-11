@@ -10,13 +10,13 @@ affiliated with or endorsed by CISA.
 | Area | Project evidence |
 | --- | --- |
 | Problem | Turn a changing public vulnerability catalog into a transparent, reproducible review aid without implying organization-specific risk. |
-| Result | A [public dashboard](https://kev.cloudsoulrider750.net/) that refreshes twice daily and preserves its last-known-good release when a refresh fails. |
+| Result | A [public dashboard](https://kev.andrewedwards.tech/) with [full-catalog search](https://kev.andrewedwards.tech/search.html), twice-daily refreshes, and preservation of the last-known-good release when a refresh fails. |
 | Data source | CISA's official Known Exploited Vulnerabilities JSON feed. |
 | Application | Dependency-free Python 3.11+ pipeline with strict validation, deterministic analysis, CSV/JSON evidence, and self-contained HTML/SVG reporting. |
 | Delivery | Hardened Docker Compose services on an Ubuntu host, a read-only NGINX origin, an outbound Cloudflare Tunnel, and a persistent systemd timer. |
-| Acceptance evidence | 182 automated tests at deployment acceptance, Python 3.11–3.14 CI, CodeQL, controlled production checks, and a naturally scheduled refresh observed on 2026-09-09. |
+| Initial acceptance evidence | 182 automated tests at deployment acceptance, Python 3.11–3.14 CI, CodeQL, controlled production checks, and a naturally scheduled refresh observed on 2026-09-09. |
 
-[![Public CISA KEV Prioritization Dashboard showing its provenance, interpretation notice, and snapshot overview](images/live-dashboard-overview.jpg)](https://kev.cloudsoulrider750.net/)
+[![Public CISA KEV Prioritization Dashboard showing its provenance, interpretation notice, and snapshot overview](images/live-dashboard-overview.jpg)](https://kev.andrewedwards.tech/)
 
 *Public dashboard view captured on 2026-09-09. Catalog dates and values are a
 dated snapshot and change as CISA updates the source feed.*
@@ -243,10 +243,22 @@ Public, reviewable evidence includes:
 - [the deployment pull request](https://github.com/Soulrider750/cisa-kev-prioritization-dashboard/pull/5);
 - [post-merge offline verification](https://github.com/Soulrider750/cisa-kev-prioritization-dashboard/actions/runs/34357138000);
 - [post-merge CodeQL analysis](https://github.com/Soulrider750/cisa-kev-prioritization-dashboard/actions/runs/34357137686); and
-- [current public metadata](https://kev.cloudsoulrider750.net/data/metadata.json).
+- [current public metadata](https://kev.andrewedwards.tech/data/metadata.json).
 
 Detailed host inventories, credential checks, temporary paths, and raw
 production evidence remain private by design.
+
+### Version 0.10.0 production rollout
+
+On 2026-12-11, I deployed v0.10.0 after verifying an encrypted off-host
+backup and previewing both release images in isolation. A controlled refresh
+published the new search assets. Production checks verified browser filtering,
+pagination, and catalog details before I restored the refresh timer.
+
+I moved the public hostname to `kev.andrewedwards.tech` on the existing
+Cloudflare Tunnel. Public checks verified that the new endpoint served the
+same catalog snapshot and the full-catalog CSV. The old URLs returned
+permanent redirects that preserved paths and query strings.
 
 ## Outcome
 
@@ -312,7 +324,7 @@ security posture.
 
 ## Explore the project
 
-- [Live dashboard](https://kev.cloudsoulrider750.net/)
+- [Live dashboard](https://kev.andrewedwards.tech/)
 - [Project README](../README.md)
 - [Methodology and limitations](METHODOLOGY.md)
 - [Live deployment operations](OPERATIONS.md)
