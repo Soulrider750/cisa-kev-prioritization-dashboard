@@ -2,19 +2,19 @@
 
 A dependency-free Python application that retrieves, validates, analyzes, and visualizes the Cybersecurity and Infrastructure Security Agency's Known Exploited Vulnerabilities catalog.
 
-**Project status:** Version 0.10.0 source includes the searchable catalog and
-live-feed redirect protection. Version 0.9.1 was confirmed in production
-on October 27, 2026 at 20:38 EDT (America/New_York), equivalent to
-October 28, 2026 at 00:38 UTC, by the project owner. See
+**Project status:** Version 0.10.0 was deployed to production on 2026-12-11.
+It adds browser-based search across the complete catalog and rejects
+redirects during live-feed retrieval. See
 [PUBLISHING_STATUS.md](PUBLISHING_STATUS.md) for the deployment record and
 verification boundaries.
 
 ## Live dashboard
 
 The public dashboard is available at
-[kev.cloudsoulrider750.net](https://kev.cloudsoulrider750.net/).
+[kev.andrewedwards.tech](https://kev.andrewedwards.tech/).
+[Search the complete catalog](https://kev.andrewedwards.tech/search.html).
 
-[![Public CISA KEV Prioritization Dashboard showing its provenance, interpretation notice, and snapshot overview](docs/images/live-dashboard-overview.jpg)](https://kev.cloudsoulrider750.net/)
+[![Public CISA KEV Prioritization Dashboard showing its provenance, interpretation notice, and snapshot overview](docs/images/live-dashboard-overview.jpg)](https://kev.andrewedwards.tech/)
 
 *Live public view captured on 2026-09-09. Catalog values change as CISA
 updates the source feed.*
@@ -227,7 +227,7 @@ Review [SECURITY.md](SECURITY.md) before reporting a security concern or process
 
 Published versions are listed on the project's
 [GitHub Releases page](https://github.com/Soulrider750/cisa-kev-prioritization-dashboard/releases).
-The live service was operationally verified on 2026-09-09. Source publication
+The initial live deployment was verified on 2026-09-09. Source publication
 and production promotion are separate operations.
 Release history, evidence, and continuing safeguards are recorded in
 [CHANGELOG.md](CHANGELOG.md), [PUBLISHING_STATUS.md](PUBLISHING_STATUS.md),
