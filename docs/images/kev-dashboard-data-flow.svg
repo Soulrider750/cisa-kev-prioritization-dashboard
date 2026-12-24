@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">CISA KEV Dashboard data flow</title>
+  <desc id="desc">The twice-daily Python refresh worker retrieves the approved CISA HTTPS JSON feed, validates and analyzes it, then builds a private candidate. Successful validation atomically activates a versioned release in the Docker volume. Failures retain the previous validated release. A read-only NGINX origin serves the active release over the private HTTP network to cloudflared, which uses an encrypted outbound tunnel to Cloudflare's edge. Visitors receive the static dashboard over HTTPS and search the catalog snapshot in their browser. Visitor requests traverse the serving path in reverse.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="0" y="0" width="1200" height="760" rx="0" fill="#F6F9FA"/>
+    <rect x="0" y="0" width="1200" height="91" rx="0" fill="#152A3A"/>
+    <text x="35" y="49" font-size="32" font-weight="700" fill="#FFFFFF">CISA KEV Dashboard | Data flow</text>
+    <text x="35" y="74" font-size="15" font-weight="400" fill="#BFD5DD">From the official exploited-vulnerability catalog to the public, static web application</text>
+    <text x="901" y="43" font-size="14" font-weight="700" fill="#A7D5D9">PRODUCTION ARCHITECTURE</text>
+    <text x="901" y="66" font-size="13" font-weight="400" fill="#ECF7F8">Documented service architecture</text>
+    <rect x="235" y="109" width="930" height="451" rx="15" fill="#EDF4F5" stroke="#A8C6CB" stroke-width="1.4"/>
+    <text x="254" y="133" font-size="14" font-weight="700" fill="#1B747D">PRIVATE UBUNTU HOST  /  DOCKER COMPOSE</text>
+    <text x="762" y="131" font-size="12" font-weight="700" fill="#425969">No published dashboard ports  •  Segmented networks</text>
+    <text x="35" y="137" font-size="13" font-weight="700" fill="#225E94">PUBLIC INTERNET</text>
+    <text x="35" y="158" font-size="12" font-weight="400" fill="#607582">Upstream data</text>
+    <text x="35" y="393" font-size="12" font-weight="400" fill="#607582">Public delivery</text>
+    <text x="255" y="380" font-size="13" font-weight="700" fill="#1B747D">SERVING PATH  /  STATIC DATA RESPONSE FLOW</text>
+    <rect x="255" y="147" width="220" height="49" rx="8" fill="#D9EAF6" stroke="#96BDDA" stroke-width="1"/>
+    <text x="266" y="166" font-size="13" font-weight="700" fill="#225E94">systemd timer  •  twice daily</text>
+    <text x="266" y="182.8" font-size="10.8" font-weight="400" fill="#425969">10:17 / 22:17 UTC + up to 15 min</text>
+    <polyline points="365,196 365,210" fill="none" stroke="#225E94" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+    <polygon points="365,210 369.5,202 360.5,202" fill="#225E94"/>
+    <rect x="35" y="210" width="180" height="128" rx="10" fill="#FFFFFF" stroke="#C8D7DC" stroke-width="1"/>
+    <rect x="46" y="223" width="4" height="18" rx="2" fill="#225E94"/>
+    <text x="57" y="237" font-size="16" font-weight="700" fill="#152A3A">Official CISA KEV</text>
+    <text x="49" y="265.5" font-size="12.5" font-weight="400" fill="#425969">Public HTTPS JSON feed</text>
+    <text x="49" y="283.5" font-size="12.5" font-weight="400" fill="#425969">Catalog records and</text>
+    <text x="49" y="301.5" font-size="12.5" font-weight="400" fill="#425969">source metadata</text>
+    <rect x="255" y="210" width="220" height="128" rx="10" fill="#FFFFFF" stroke="#C8D7DC" stroke-width="1"/>
+    <rect x="266" y="223" width="4" height="18" rx="2" fill="#1B747D"/>
+    <text x="277" y="237" font-size="16" font-weight="700" fill="#152A3A">Python refresh worker</text>
+    <text x="269" y="265.5" font-size="12.5" font-weight="400" fill="#425969">Strict HTTPS retrieval</text>
+    <text x="269" y="283.5" font-size="12.5" font-weight="400" fill="#425969">Schema checks and normalization</text>
+    <text x="269" y="301.5" font-size="12.5" font-weight="400" fill="#425969">Deterministic analysis + queue</text>
+    <rect x="515" y="210" width="220" height="128" rx="10" fill="#FFFFFF" stroke="#C8D7DC" stroke-width="1"/>
+    <rect x="526" y="223" width="4" height="18" rx="2" fill="#1B747D"/>
+    <text x="537" y="237" font-size="16" font-weight="700" fill="#152A3A">Private candidate</text>
+    <text x="529" y="265.5" font-size="12.5" font-weight="400" fill="#425969">HTML dashboard + search JS</text>
+    <text x="529" y="283.5" font-size="12.5" font-weight="400" fill="#425969">Snapshot, JSON metadata</text>
+    <text x="529" y="301.5" font-size="12.5" font-weight="400" fill="#425969">CSV exports and summaries</text>
+    <rect x="775" y="210" width="190" height="128" rx="10" fill="#F5FBF7" stroke="#A8CDB9" stroke-width="1"/>
+    <rect x="786" y="223" width="4" height="18" rx="2" fill="#297B55"/>
+    <text x="797" y="237" font-size="16" font-weight="700" fill="#152A3A">Publication gate</text>
+    <text x="789" y="265.5" font-size="12.5" font-weight="400" fill="#425969">Build integrity checks</text>
+    <text x="789" y="283.5" font-size="12.5" font-weight="400" fill="#425969">Approved source + fresh</text>
+    <text x="789" y="301.5" font-size="12.5" font-weight="400" fill="#425969">retrieval time; locked publish</text>
+    <rect x="1001" y="210" width="145" height="128" rx="10" fill="#FFF6F2" stroke="#DAABA4" stroke-width="1"/>
+    <rect x="1012" y="223" width="4" height="18" rx="2" fill="#A13E36"/>
+    <text x="1023" y="236" font-size="15" font-weight="700" fill="#152A3A">Reject</text>
+    <text x="1015" y="265" font-size="12" font-weight="400" fill="#425969">Log failure; keep</text>
+    <text x="1015" y="283" font-size="12" font-weight="400" fill="#425969">previous validated</text>
+    <text x="1015" y="301" font-size="12" font-weight="400" fill="#425969">current release</text>
+    <polyline points="215,274 255,274" fill="none" stroke="#1B747D" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="255,274 247,269.5 247,278.5" fill="#1B747D"/>
+    <polyline points="475,274 515,274" fill="none" stroke="#1B747D" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="515,274 507,269.5 507,278.5" fill="#1B747D"/>
+    <polyline points="735,274 775,274" fill="none" stroke="#1B747D" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="775,274 767,269.5 767,278.5" fill="#1B747D"/>
+    <polyline points="965,274 1001,274" fill="none" stroke="#A13E36" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+    <polygon points="1001,274 993,269.5 993,278.5" fill="#A13E36"/>
+    <text text-anchor="middle" x="235" y="258.5" font-size="9.5" font-weight="700" fill="#1B747D">JSON</text>
+    <text text-anchor="middle" x="495" y="258.5" font-size="9.5" font-weight="700" fill="#1B747D">BUILD</text>
+    <text text-anchor="middle" x="755" y="258.5" font-size="9.5" font-weight="700" fill="#1B747D">CHECK</text>
+    <text text-anchor="middle" x="983" y="258.5" font-size="9.5" font-weight="700" fill="#A13E36">FAIL</text>
+    <polyline points="870,338 870,402" fill="none" stroke="#297B55" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="870,402 874.5,394 865.5,394" fill="#297B55"/>
+    <rect x="883" y="357" width="102" height="25" rx="5" fill="#DBEDE3"/>
+    <text x="890" y="374" font-size="11" font-weight="700" fill="#297B55">PASS • activate</text>
+    <rect x="775" y="402" width="190" height="120" rx="10" fill="#F5FBF7" stroke="#A8CDB9" stroke-width="1"/>
+    <rect x="786" y="415" width="4" height="18" rx="2" fill="#297B55"/>
+    <text x="797" y="429" font-size="16" font-weight="700" fill="#152A3A">Active release</text>
+    <text x="789" y="457.5" font-size="12.5" font-weight="400" fill="#425969">Persistent Docker volume</text>
+    <text x="789" y="475.5" font-size="12.5" font-weight="400" fill="#425969">Versioned files; atomically</text>
+    <text x="789" y="493.5" font-size="12.5" font-weight="400" fill="#425969">switch current symlink</text>
+    <rect x="515" y="402" width="220" height="120" rx="10" fill="#FFFFFF" stroke="#C8D7DC" stroke-width="1"/>
+    <rect x="526" y="415" width="4" height="18" rx="2" fill="#1B747D"/>
+    <text x="537" y="429" font-size="16" font-weight="700" fill="#152A3A">NGINX origin</text>
+    <text x="529" y="457.5" font-size="12.5" font-weight="400" fill="#425969">Read-only volume mount</text>
+    <text x="529" y="475.5" font-size="12.5" font-weight="400" fill="#425969">Serve static current release</text>
+    <text x="529" y="493.5" font-size="12.5" font-weight="400" fill="#425969">Private HTTP port 8080</text>
+    <rect x="255" y="402" width="220" height="120" rx="10" fill="#FFFFFF" stroke="#C8D7DC" stroke-width="1"/>
+    <rect x="266" y="415" width="4" height="18" rx="2" fill="#1B747D"/>
+    <text x="277" y="429" font-size="16" font-weight="700" fill="#152A3A">cloudflared connector</text>
+    <text x="269" y="457.5" font-size="12.5" font-weight="400" fill="#425969">Private web network + separate</text>
+    <text x="269" y="475.5" font-size="12.5" font-weight="400" fill="#425969">tunnel egress network; outbound</text>
+    <text x="269" y="493.5" font-size="12.5" font-weight="400" fill="#425969">encrypted tunnel connection</text>
+    <rect x="35" y="402" width="180" height="120" rx="10" fill="#FFFFFF" stroke="#C8D7DC" stroke-width="1"/>
+    <rect x="46" y="415" width="4" height="18" rx="2" fill="#225E94"/>
+    <text x="57" y="429" font-size="16" font-weight="700" fill="#152A3A">Cloudflare edge</text>
+    <text x="49" y="457.5" font-size="12.5" font-weight="400" fill="#425969">Public DNS / hostname</text>
+    <text x="49" y="475.5" font-size="12.5" font-weight="400" fill="#425969">Visitor TLS terminates here</text>
+    <text x="49" y="493.5" font-size="12.5" font-weight="400" fill="#425969">HTTPS; cache bypass</text>
+    <polyline points="775,462 735,462" fill="none" stroke="#1B747D" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="735,462 743,466.5 743,457.5" fill="#1B747D"/>
+    <polyline points="515,462 475,462" fill="none" stroke="#1B747D" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="475,462 483,466.5 483,457.5" fill="#1B747D"/>
+    <polyline points="255,462 215,462" fill="none" stroke="#1B747D" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="215,462 223,466.5 223,457.5" fill="#1B747D"/>
+    <text text-anchor="middle" x="755" y="446.5" font-size="9.5" font-weight="700" fill="#1B747D">READ</text>
+    <text text-anchor="middle" x="495" y="446.5" font-size="9.5" font-weight="700" fill="#1B747D">HTTP</text>
+    <text text-anchor="middle" x="235" y="446.5" font-size="9.5" font-weight="700" fill="#1B747D">TUNNEL</text>
+    <polyline points="125,522 125,594" fill="none" stroke="#1B747D" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="125,594 129.5,586 120.5,586" fill="#1B747D"/>
+    <text x="138" y="560" font-size="12" font-weight="700" fill="#225E94">HTTPS</text>
+    <rect x="35" y="594" width="485" height="100" rx="10" fill="#FFFFFF" stroke="#A8BDCD" stroke-width="1"/>
+    <rect x="47" y="607" width="4" height="20" rx="2" fill="#225E94"/>
+    <text x="58" y="619" font-size="17" font-weight="700" fill="#152A3A">Visitor browser  •  kev.andrewedwards.tech</text>
+    <text x="49" y="645.6" font-size="12.6" font-weight="400" fill="#425969">Static dashboard loads; search page fetches same-origin snapshot JSON.</text>
+    <text x="49" y="662.6" font-size="12.6" font-weight="400" fill="#425969">Filtering and pagination run in the browser; CSV download available.</text>
+    <text x="49" y="679.6" font-size="12.6" font-weight="400" fill="#425969">No browser request to CISA's feed and no server-side search API.</text>
+    <rect x="545" y="584" width="620" height="110" rx="10" fill="#E8EFF3" stroke="#C8D7DC" stroke-width="1"/>
+    <text x="561" y="608" font-size="15" font-weight="700" fill="#152A3A">How to read this architecture</text>
+    <polyline points="562,625 603,625" fill="none" stroke="#1B747D" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="603,625 595,620.5 595,629.5" fill="#1B747D"/>
+    <text x="612" y="628" font-size="12" font-weight="400" fill="#425969">Data / serving response</text>
+    <polyline points="819,625 860,625" fill="none" stroke="#225E94" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+    <polygon points="860,625 852,620.5 852,629.5" fill="#225E94"/>
+    <text x="869" y="628" font-size="12" font-weight="400" fill="#425969">Scheduled trigger</text>
+    <polyline points="562,649 603,649" fill="none" stroke="#A13E36" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+    <polygon points="603,649 595,644.5 595,653.5" fill="#A13E36"/>
+    <text x="612" y="652" font-size="12" font-weight="400" fill="#425969">Rejected candidate</text>
+    <polyline points="819,649 860,649" fill="none" stroke="#297B55" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="860,649 852,644.5 852,653.5" fill="#297B55"/>
+    <text x="869" y="652" font-size="12" font-weight="400" fill="#425969">Validated activation</text>
+    <text x="561" y="680.6" font-size="11.6" font-weight="400" fill="#425969">Visitor requests travel in the reverse direction from browser to private NGINX.</text>
+    <line x1="35" y1="710" x2="1165" y2="710" stroke="#C8D7DC" stroke-width="1"/>
+    <text x="35" y="728.8" font-size="10.8" font-weight="400" fill="#607582">Sources: compose.yaml; deploy/nginx.conf; deploy/systemd; kev_dashboard/live_refresh.py and publication.py; docs/OPERATIONS.md.</text>
+    <text x="35" y="746.8" font-size="10.8" font-weight="400" fill="#607582">The diagram describes the documented deployment architecture, not a live health or freshness check.</text>
+  </g>
+</svg>
