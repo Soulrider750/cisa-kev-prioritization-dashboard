@@ -25,18 +25,13 @@ all publication checks pass. A failed refresh leaves the previous validated
 release online. Public metadata records the catalog version, retrieval time,
 record count, source, and SHA-256 digest of the preserved source snapshot.
 
-```text
-CISA KEV JSON feed
-        |
-        v
-one-shot refresh worker -> validated versioned release
-                                   |
-                                   v
-                         read-only NGINX origin
-                                   |
-                                   v
-                    outbound Cloudflare Tunnel -> HTTPS
-```
+### Application data flow
+
+[![Architecture flowchart: CISA feed, scheduled Python refresh, validation and atomic publication, read-only NGINX, outbound Cloudflare Tunnel, and HTTPS browser delivery. Failed refreshes retain the previous validated release.](docs/images/kev-dashboard-data-flow.svg)](docs/images/kev-dashboard-data-flow.svg)
+
+*Select the diagram to view it at full size. Data responses follow the arrows;
+visitor requests travel in the reverse direction along the serving path.
+The browser searches the published snapshot locally.*
 
 The origin publishes no host port. Runtime design, monitoring, failure
 behavior, and recovery boundaries are documented in

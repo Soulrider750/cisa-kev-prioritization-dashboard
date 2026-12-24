@@ -35,6 +35,10 @@ that preserves the original path and query string.
 
 ## Architecture and trust boundaries
 
+[View the full application data flowchart](images/kev-dashboard-data-flow.svg)
+for the scheduled refresh, candidate validation and activation, failure path,
+and public delivery through Cloudflare Tunnel.
+
 ```text
 approved CISA HTTPS feed
           |
